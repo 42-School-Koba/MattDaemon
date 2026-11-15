@@ -4,9 +4,8 @@
 .vscode/launch.json
 .vscode/settings.json
 
-!doc
-!doc/**
-doc/MattDaemon\ 4.1.pdf
+!docs
+!docs/**
 
 !images
 !images/**
