@@ -1,320 +1,316 @@
 <div align="center">
 
-![System & Kernel](https://img.shields.io/badge/System-brown?style=for-the-badge)
-![Network Communication](https://img.shields.io/badge/Network-Communication-blue?style=for-the-badge)
-![Daemon Process](https://img.shields.io/badge/Daemon-Process-green?style=for-the-badge)
-![C++ Language](https://img.shields.io/badge/Language-C++-red?style=for-the-badge)
+# 👹 Matt Daemon
 
-*A communication daemon with remote shell capabilities*
+**Un daemon que escucha en el puerto 4242 y lo apunta todo en un log.**
+
+Con cifrado, rotación de logs, una sola instancia y dos clientes:<br>
+Ben_AFK, una shell remota, y Casey_AFK, una interfaz gráfica en GTK.
+
+Proyecto de 42 School · Seguridad
+
+**Español** · [English](README.en.md)
+
+![Matt Daemon](images/MattDaemon.jpg)
 
 </div>
 
-<div align="center">
-  <img src="/images/MattDaemon.jpg">
-</div>
+`Matt Daemon` es un proyecto de `42 School` que implementa un daemon completo de comunicación por red. Este daemon funciona como un servicio en segundo plano que escucha en un puerto específico, registra todas las actividades en archivos de log y proporciona capacidades avanzadas de comunicación segura. El proyecto incluye tanto un cliente de shell remoto como un cliente gráfico para gestión de logs.
 
-# Matt Daemon
+## Características
 
-[README en Español](README_es.md)
+- `Daemon Real`: Proceso que se ejecuta en segundo plano sin intervención del usuario
+- `Comunicación de Red`: Comunicación segura en red con encriptación
+- `Sistema de Logging`: Gestión completa de logs con rotación automática
+- `Control de Instancias`: Solo permite una instancia ejecutándose simultáneamente
+- `Gestión de Señales`: Intercepta y maneja señales del sistema correctamente
+- `Control de Timeout`: Gestión de conexiones inactivas
+- `Multi-Cliente`: Permite conexiones simultáneas (por defecto: 3)
+- `Shell Interactivo`: Acceso completo a shell remoto (Ben_AFK)
+- `Cliente Gráfico`: Interfaz GTK para visualización y envío de logs (Casey_AFK)
 
-`Matt Daemon` is a `42 School` project that implements a complete network communication daemon. This daemon runs as a background service that listens on a specific port, logs all activity to log files, and provides advanced secure communication capabilities. The project includes both a remote shell client and a GUI client for log management.
-
-## ✨ Features
-
-- `Real Daemon`: Process that runs in the background without user interaction
-- `Network Communication`: Secure network communication with encryption
-- `Logging System`: Full log management with automatic rotation
-- `Instance Control`: Allows only one instance running at a time
-- `Signal Management`: Intercepts and handles system signals properly
-- `Timeout Control`: Inactive connection management
-- `Multi-Client`: Allows simultaneous connections (default: 3)
-- `Interactive Shell`: Full remote shell access (Ben_AFK)
-- `GUI Client`: GTK interface for viewing and sending logs (Casey_AFK)
-
-## 🔧 Installation
+## Instalación
 
 ```bash
-git clone https://github.com/Kobayashi82/MattDaemon.git
-cd MattDaemon
 make
 
-# Binaries generated in the bin/ folder:
-# MattDaemon    - Main daemon
-# Ben_AFK       - Remote shell client
-# Casey_AFK     - GUI log client
+# Ejecutables generados en la carpeta bin/:
+# MattDaemon    - El daemon principal
+# Ben_AFK       - Cliente de shell remoto
+# Casey_AFK     - Cliente gráfico de logs
 
-# Dependencies for Casey_AFK
+# Dependencias para Casey_AFK
 sudo apt-get install libgtk-3-dev
 ```
 
-## 🖥️ Usage
+## Uso
 
-### Running the Daemon
+### Ejecución del Daemon
 
-#### Available options:
+#### Opciones disponibles:
 
-- `-k, --disable-encryption`: Disable encryption for Ben_AFK clients
-- `-s, --disable-shell`: Disable remote shell access
-- `-c, --max-clients=NUM`: Maximum number of clients (default: 3, unlimited = 0)
-- `-p, --port=PORT`: Listening port (default: 4242)
-- `-t, --timeout=SECOND`: Timeout for inactive connections in seconds (default: 600)
-- `-f, --log-file=PATH`: Log file path
-- `-l, --log-level=LEVEL`: Logging level (DEBUG, INFO, LOG, WARNING, ERROR, CRITICAL)
-- `-n, --log-new`: Create a new log file on start
-- `-m, --log-rotate-max=NUM`: Maximum number of log files in rotation (default: 5)
-- `-r, --log-rotate-size=BYTE`: Minimum size for log rotation (default: 10MB)
-- `-x, --shell-path=PATH`: Shell path to execute
-- `-h, --help`: Show help
-- `-u, --usage`: Show syntax
-- `-V, --version`: Show version
+- `-k, --disable-encryption`: Deshabilitar encriptación para clientes Ben_AFK
+- `-s, --disable-shell`: Deshabilitar acceso a shell remoto
+- `-c, --max-clients=NUM`: Número máximo de clientes (por defecto: 3, ilimitado = 0)
+- `-p, --port=PORT`: Puerto de escucha (por defecto: 4242)
+- `-t, --timeout=SECOND`: Timeout para conexiones inactivas en segundos (por defecto: 600)
+- `-f, --log-file=PATH`: Ruta del archivo de log
+- `-l, --log-level=LEVEL`: Nivel de logging (DEBUG, INFO, LOG, WARNING, ERROR, CRITICAL)
+- `-n, --log-new`: Crear nuevo archivo de log al iniciar
+- `-m, --log-rotate-max=NUM`: Máximo número de archivos de log en rotación (por defecto: 5)
+- `-r, --log-rotate-size=BYTE`: Tamaño mínimo para rotación de logs (por defecto: 10MB)
+- `-x, --shell-path=PATH`: Ruta del shell a ejecutar
+- `-h, --help`: Mostrar ayuda
+- `-u, --usage`: Mostrar sintaxis
+- `-V, --version`: Mostrar versión
 
-#### Basic usage:
+#### Uso básico:
 
 ```bash
-# Run with default configuration
+# Ejecutar con configuración por defecto
 sudo ./MattDaemon
 
-# Run on a custom port
+# Ejecutar en puerto personalizado
 sudo ./MattDaemon --port 1234
 
-# Run with max 5 clients
+# Ejecutar con máximo 5 clientes
 sudo ./MattDaemon --max-clients 3
 
-# Disable encryption
+# Deshabilitar encriptación
 sudo ./MattDaemon --disable-encryption
 
-# Disable remote shell
+# Deshabilitar shell remoto
 sudo ./MattDaemon --disable-shell
 ```
 
-#### Advanced options:
+#### Opciones avanzadas:
 
 ```bash
-# Configure log file and logging level
+# Configurar archivo de log y nivel de registro
 sudo ./MattDaemon --log-file /var/log/my_daemon.log --log-level DEBUG
 
-# Configure log rotation
+# Configurar rotación de logs
 sudo ./MattDaemon --log-rotate-max 10 --log-rotate-size 52428800
 
-# Use a custom shell
+# Usar shell personalizado
 sudo ./MattDaemon --shell-path /bin/fish
 
-# Configure connection timeout (in seconds)
+# Configurar timeout de conexión (en segundos)
 sudo ./MattDaemon --timeout 1800
 ```
 
-#### Check status:
+#### Verificar estado:
 
 ```bash
-# Verify it is running
+# Verificar que está ejecutándose
 ps aux | grep MattDaemon
 sudo ls -la /var/lock/ | grep matt
 
-# View logs in real time
+# Ver logs en tiempo real
 sudo tail -f /var/log/matt_daemon/matt_daemon.log
 ```
 
-#### Basic connection
+#### Conexión Básica
 
 ```bash
-# Simple connection with netcat
+# Conexión simple con netcat
 nc localhost 4242
 
-# Send messages (saved to logs)
+# Enviar mensajes (se guardan en log)
 Hello World
-Test message
+Mensaje de prueba
 
-# Terminate daemon
+# Terminar daemon
 quit
 ```
 
-### Running Ben_AFK (Remote Shell)
+### Ejecución de Ben_AFK (Shell Remoto)
 
-#### Available options:
+#### Opciones disponibles:
 
-- `-k, --insecure`: Allow unencrypted communication
-- `-l, --login=USERNAME`: Specify username
-- `-p, --port=PORT`: Connection port (default: 4242)
-- `-h, --help`: Show help
-- `-u, --usage`: Show syntax
-- `-V, --version`: Show version
+- `-k, --insecure`: Permitir comunicación no encriptada
+- `-l, --login=USERNAME`: Especificar nombre de usuario
+- `-p, --port=PORT`: Puerto de conexión (por defecto: 4242)
+- `-h, --help`: Mostrar ayuda
+- `-u, --usage`: Mostrar sintaxis
+- `-V, --version`: Mostrar versión
 
-#### Basic usage:
+#### Uso básico:
 
 ```bash
-# Basic connection (current user, default port)
+# Conexión básica (usuario actual, puerto por defecto)
 ./Ben_AFK localhost
 
-# Specify user
+# Especificar usuario
 ./Ben_AFK --login admin localhost
 
-# User in user@host format
+# Usuario en formato user@host
 ./Ben_AFK admin@localhost
 
-# Custom port
+# Puerto personalizado
 ./Ben_AFK --port 1234 localhost
 
-# Allow unencrypted communication
+# Permitir comunicación no encriptada
 ./Ben_AFK --insecure localhost
 
-# Combining options
+# Combinando opciones
 ./Ben_AFK --login admin --port 1234 --insecure localhost
 ```
 
-### Running Casey_AFK (GUI Client)
+### Ejecución de Casey_AFK (Cliente Gráfico)
 
-#### Features:
+#### Características:
 
-- `Graphical Interface`: GTK client for visual log management
-- `Intuitive Connection`: Simple interface to connect to the daemon
-- `Log Visualization`: Receives and displays the latest server logs
-- `Message Sending`: Allows sending custom logs to the daemon
-- `Remote Control`: Ability to shut down the daemon from the interface
+- `Interfaz Gráfica`: Cliente GTK para gestión visual de logs
+- `Conexión Intuitiva`: Interfaz simple para conectar al daemon
+- `Visualización de Logs`: Recibe y muestra los últimos logs del servidor
+- `Envío de Mensajes`: Permite enviar logs personalizados al daemon
+- `Control Remoto`: Capacidad de cerrar el daemon desde la interfaz
 
-#### Basic usage:
+#### Uso básico:
 
 ```bash
-# Run the GUI client
+# Ejecutar cliente gráfico
 ./Casey_AFK
 
-# The program will open a window with fields for:
-# - Host:    server address (e.g., localhost)
-# - Port:    connection port (default: 4242)
-# - User:    username for identification
+# El programa abrirá una ventana con campos para:
+# - Host:    dirección del servidor (ej: localhost)
+# - Puerto:  puerto de conexión (por defecto: 4242)
+# - Usuario: nombre de usuario para identificación
 ```
 
-#### Interface features:
+#### Funcionalidades de la interfaz:
 
-- `Connect`: Establishes connection to the daemon and receives recent logs
-- `Message Field`: Text area to write custom messages
-- `Send Log`: Button to send the message to the daemon as a log entry
-- `Close Server`: Button to send a shutdown command to the daemon
-- `Disconnect`: Ends the connection with the daemon
-- `Logs Area`: Window that displays logs received from the server
+- `Conectar`: Establece conexión con el daemon y recibe logs recientes
+- `Campo de Mensaje`: Área de texto para escribir mensajes personalizados
+- `Enviar Log`: Botón para enviar el mensaje al daemon como entrada de log
+- `Cerrar Servidor`: Botón para enviar la órden de cierre al daemon
+- `Desconectar`: Finaliza la conexión con el daemon
+- `Área de Logs`: Ventana que muestra los logs recibidos del servidor
 
-#### Typical workflow:
+#### Flujo de trabajo típico:
 
 ```bash
-1. Run the daemon: sudo ./MattDaemon
-2. Open Casey_AFK: ./Casey_AFK
-3. Enter connection data (localhost, 4242, your_user)
-4. Click "Connect"
-5. See existing logs in the display area
-6. Send messages using the text field
-7. Close the server remotely if needed
+1. Ejecutar el daemon: sudo ./MattDaemon
+2. Abrir Casey_AFK: ./Casey_AFK
+3. Introducir datos de conexión (localhost, 4242, tu_usuario)
+4. Hacer clic en "Conectar"
+5. Ver los logs existentes en el área de visualización
+6. Enviar mensajes usando el campo de texto
+7. Cerrar servidor remotamente si es necesario
 ```
 
-## 🧪 Testing
+## Testing
 
-### Basic tests
+### Pruebas Básicas
 
 ```bash
-# Single-instance test
+# Test de instancia única
 sudo ./MattDaemon
-sudo ./MattDaemon  # Should show a locked-file error
+sudo ./MattDaemon  # Debería mostrar error de archivo bloqueado
 
-# Client limit test (default 3)
+# Test de límite de clientes (por defecto 3)
 nc localhost 4242 &
 nc localhost 4242 &
 nc localhost 4242 &
-nc localhost 4242   # The fourth should be rejected
+nc localhost 4242   # El cuarto debería rechazarse
 
-# Test with custom limit
+# Test con límite personalizado
 sudo ./MattDaemon --max-clients 1
 nc localhost 4242 &
-nc localhost 4242   # The second should be rejected
+nc localhost 4242   # El segundo debería rechazarse
 ```
 
-### Signal tests
+### Pruebas de Señales
 
 ```bash
-# Run daemon
+# Ejecutar daemon
 sudo ./MattDaemon && PID=$(pgrep MattDaemon)
 sudo kill -15 $PID  # SIGTERM
 
-# Check logs
+# Verificar logs
 sudo tail /var/log/matt_daemon/matt_daemon.log
 
-# Repeat with different signals
+# Repetir con diferentes señales
 sudo kill -2 $PID   # SIGINT
 sudo kill -1 $PID   # SIGHUP
 ```
 
-### Logging tests
+### Pruebas de Logging
 
 ```bash
-# Log rotation test
+# Test de rotación de logs
 sudo ./MattDaemon --log-rotate-size 10 --log-rotate-max 3
 nc localhost 4242
-# Send messages...
+# Enviar mensajes...
 
-# Log levels test
+# Test de niveles de log
 sudo ./MattDaemon --log-level DEBUG
 sudo ./MattDaemon --log-level LOG
 
-# Custom log file test
+# Test de archivo de log personalizado
 sudo ./MattDaemon --log-file /tmp/test_daemon.log
 ```
 
-### Ben_AFK tests (Remote Shell)
+### Pruebas de Ben_AFK (Shell Remoto)
 
 ```bash
-# Basic connection test
+# Test de conexión básica
 ./Ben_AFK localhost
 
-# Test with specific user
+# Test con usuario específico
 ./Ben_AFK --login user localhost
 
-# Test with custom port
+# Test con puerto personalizado
 sudo ./MattDaemon --port 1234
 ./Ben_AFK --port 1234 localhost
 
-# Test unencrypted communication
+# Test de comunicación no encriptada
 sudo ./MattDaemon --disable-encryption
 ./Ben_AFK --insecure localhost
 ```
 
-### Casey_AFK tests (GUI Client)
+### Pruebas de Casey_AFK (Cliente Gráfico)
 
 ```bash
-# GUI interface test
+# Test de interfaz gráfica
 ./Casey_AFK
-# Check that the window opens correctly
+# Verificar que la ventana se abre correctamente
 
-# Basic connection test
+# Test de conexión básica
 sudo ./MattDaemon --log-level DEBUG
 ./Casey_AFK
-# Connect using localhost:4242
+# Conectar usando localhost:4242
 
-# Log sending test
-# 1. Connect with Casey_AFK
-# 2. Write a message in the text field
-# 3. Click "Send Log"
-# 4. Check the daemon logs
+# Test de envío de logs
+# 1. Conectar con Casey_AFK
+# 2. Escribir mensaje en el campo de texto
+# 3. Hacer clic en "Enviar Log"
+# 4. Verificar en los logs del daemon
 
-# Log visualization test
-# 1. Send several messages with nc or Ben_AFK
-# 2. Connect with Casey_AFK
-# 3. Verify logs appear in the interface
+# Test de visualización de logs
+# 1. Enviar varios mensajes con nc o Ben_AFK
+# 2. Conectar con Casey_AFK
+# 3. Verificar que los logs aparecen en la interfaz
 
-# Remote shutdown test
+# Test de cierre remoto
 ./Casey_AFK
-# 1. Connect to the daemon
-# 2. Click "Close Server"
-# 3. Verify the daemon stops correctly
+# 1. Conectar al daemon
+# 2. Hacer clic en "Cerrar Servidor"
+# 3. Verificar que el daemon termina correctamente
 
-# Test with custom port
+# Test con puerto personalizado
 sudo ./MattDaemon --port 1234
 ./Casey_AFK
-# Change port to 1234 in the interface and connect
+# Cambiar puerto a 1234 en la interfaz y conectar
 
-# Error handling test
+# Test de manejo de errores
 ./Casey_AFK
-# Try connecting without the daemon running
-# Verify it shows an appropriate error
+# Intentar conectar sin daemon ejecutándose
+# Verificar que muestra error apropiado
 ```
 
-## 📝 Log examples
+## Ejemplos de Log
 
 ```
 [18/08/2025-20:49:54]      [ DEBU ]   Daemon: Initiating
@@ -352,53 +348,43 @@ sudo ./MattDaemon --port 1234
 [18/08/2025-20:50:38]      [ INFO ]   Daemon: Closed
 ```
 
-## 🏗️ Technical Architecture
+## Arquitectura Técnica
 
-### Daemon structure
-- `Fork`: Double child process creation to guarantee terminal independence
-- `Chdir`: Change to the system root directory
-- `Flock`: File lock for single-instance control
-- `Signal`: System signal handling (SIGINT, SIGTERM, SIGHUP, SIGQUIT, SIGPIPE, SIGSEV, SIGCHLD)
+### Estructura del Daemon
+- `Fork`: Creación doble del proceso hijo para garantizar independencia del terminal
+- `Chdir`: Cambio al directorio raíz del sistema
+- `Flock`: Bloqueo de archivo para control de instancias únicas
+- `Signal`: Manejo de señales del sistema (SIGINT, SIGTERM, SIGHUP, SIGQUIT, SIGPIPE, SIGSEV, SIGCHLD)
 
-### Network communication
-- `Port`: 4242 (configurable)
-- `Protocol`: TCP/IP
-- `Connections`: Maximum simultaneous connections (configurable)
-- `Timeout`: Inactive connection control (configurable)
+### Comunicación de Red
+- `Puerto`: 4242 (configurable)
+- `Protocolo`: TCP/IP
+- `Conexiones`: Máximo de conexiones simultáneas (configurable)
+- `Timeout`: Control de conexiones inactivas (configurable)
 
-### Encryption system
-- `Encryption`: XOR cipher with repeated key
-- `Secure Client`: Ben_AFK supports encrypted communication
-- `Negotiation`: Automatic between client and server
+### Sistema de Encriptación
+- `Encriptación`: Cifrado XOR con clave repetida
+- `Cliente Seguro`: Ben_AFK soporta comunicación encriptada
+- `Negociación`: Automática entre cliente y servidor
 
-### Logging system
-- `Levels`: DEBUG, INFO, LOG, WARNING, ERROR, CRITICAL
-- `Rotation`: Automatic based on size and number of files
-- `Location`: Configurable (default: /var/log/matt_daemon/matt_daemon.log)
+### Sistema de Logging
+- `Niveles`: DEBUG, INFO, LOG, WARNING, ERROR, CRITICAL
+- `Rotación`: Automática basada en tamaño y cantidad de archivos
+- `Ubicación`: Configurable (por defecto: /var/log/matt_daemon/matt_daemon.log)
 
-### Casey_AFK GUI client
+### Cliente Gráfico Casey_AFK
 - `Framework`: GTK 3
-- `Features`: Log visualization, message sending, remote control
-- `Compatibility`: Linux with a graphical environment
+- `Funcionalidades`: Visualización de logs, envío de mensajes, control remoto
+- `Compatibilidad`: Linux con entorno gráfico
 
-### Common errors
-- `Insufficient permissions`: The daemon requires root permissions
-- `Port in use`: Verify the specified port is free
-- `Locked file`: Only one instance can run
-- `Unknown host`: Verify the hostname/IP is valid (Ben_AFK/Casey_AFK)
-- `GTK dependencies`: Casey_AFK requires GTK libraries installed
-- `X server unavailable`: Casey_AFK needs a graphical environment
+### Errores Comunes
+- `Permisos insuficientes`: El daemon requiere permisos de root
+- `Puerto ocupado`: Verificar que el puerto especificado esté libre
+- `Archivo bloqueado`: Solo una instancia puede ejecutarse
+- `Host desconocido`: Verificar que el hostname/IP sea válido (Ben_AFK/Casey_AFK)
+- `Dependencias GTK`: Casey_AFK requiere librerías GTK instaladas
+- `Servidor X no disponible`: Casey_AFK necesita entorno gráfico
 
-## 📄 License
+## Licencia
 
-This project is licensed under the WTFPL – [Do What the Fuck You Want to Public License](http://www.wtfpl.net/about/).
-
----
-
-<div align="center">
-
-**👹 Developed as part of the 42 School curriculum 👹**
-
-"*Because background processes need style too... and a GUI"*
-
-</div>
+[WTFPL](http://www.wtfpl.net/about/).
